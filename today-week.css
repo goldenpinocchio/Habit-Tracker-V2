@@ -1,0 +1,181 @@
+/* Step 12 — illustrated daily and weekly screens only. All palettes, surfaces,
+   spacing, and motion use the shared semantic design system. No storage rules. */
+.today-screen, .week-screen { gap: 15px; }
+.today-hero, .week-hero, .today-mission-peek, .week-grid-panel {
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card), var(--highlight-inset);
+  overflow: hidden;
+}
+/* The same three local theme scenes used by Profile and Monthly. */
+.today-hero {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center; column-gap: 6px; row-gap: 9px;
+  padding: 15px; min-height: 208px;
+  background: var(--surface-primary);
+}
+.today-hero__scene {
+  position: absolute; z-index: -1; inset: 0;
+  background-image: linear-gradient(90deg, var(--surface-identity), transparent 145%), var(--scenery-art);
+  background-position: center, center 44%; background-repeat: no-repeat; background-size: cover;
+  opacity: .92;
+}
+.today-hero__copy { min-width: 0; align-self: center; padding: 9px 2px 8px 5px; }
+.today-hero__eyebrow, .today-section-kicker, .week-hero__eyebrow {
+  margin: 0 0 5px; font-size: .68rem; letter-spacing: .035em;
+  color: var(--text-secondary); font-weight: 900;
+}
+.today-hero h2 { font: 900 clamp(1.65rem, 6.2vw, 2.5rem)/1.09 var(--font-display); text-wrap: balance; overflow-wrap: anywhere; }
+.today-hero__date { margin: 7px 0 0; font-size: .84rem; font-weight: 850; }
+.today-hero__encouragement { margin: 4px 0 0; font-size: .77rem; font-weight: 750; color: var(--text-secondary); }
+.today-hero__mascot {
+  position: relative; align-self: end;
+  display: grid; place-items: center; width: 104px; height: 104px;
+  border: 3px solid var(--border-strong); border-radius: 31px;
+  background: var(--avatar-tile-bg); box-shadow: var(--shadow-button), var(--highlight-inset);
+  overflow: hidden;
+}
+.today-hero__mascot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.today-hero__mascot span { font-size: 3.2rem; }
+.today-hero__progress {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control); background: var(--surface-identity);
+  box-shadow: var(--highlight-inset);
+}
+.today-hero__progress-icon { color: var(--heart-ink); font-size: 1.55rem; filter: drop-shadow(0 2px 0 var(--border-soft)); }
+.today-hero__progress-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; flex: 1; min-width: 0; }
+.today-hero__progress-copy strong { font: 900 1.1rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.today-hero__progress-copy small { font-size: .72rem; font-weight: 800; color: var(--text-secondary); }
+.today-hero__progress-track { width: 85px; height: 10px; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 99px; background: var(--surface-secondary); }
+.today-hero__progress-track > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width var(--motion-normal) ease; }
+.today-mission-peek {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px;
+  gap: 10px; align-items: center; min-height: 90px; padding: 11px 13px;
+  background-image: linear-gradient(90deg, var(--surface-primary) 25%, var(--surface-identity) 100%);
+}
+.today-mission-peek__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--accent-soft); }
+.today-mission-peek__icon img { width: 45px; height: 45px; object-fit: contain; }
+.today-mission-peek__copy { min-width: 0; }
+.today-mission-peek__copy h3 { font-size: 1rem; }
+.today-mission-peek__copy p { margin: 3px 0 2px; font-size: .81rem; font-weight: 750; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.today-mission-peek__copy small { display: block; font-size: .71rem; font-weight: 850; color: var(--text-secondary); }
+.today-mission-peek--done .today-mission-peek__copy small { color: var(--completion-ink); }
+.today-mission-peek__open { width: 44px; min-height: 48px; border-radius: 15px; padding: 0; background: var(--accent-soft); font-size: 1.75rem; line-height: 1; }
+.today-habits-heading { padding: 2px 2px 0; }
+.today-habits-heading h2 { font-size: clamp(1.4rem, 5vw, 1.85rem); }
+.today-habits-heading h2 span { color: var(--text-metric); }
+.today-habits-heading .text-button { flex: 0 0 auto; min-height: 44px; font-size: .84rem; }
+.today-list { gap: 11px; }
+#screenToday .today-habit-card {
+  display: grid; grid-template-columns: 54px minmax(0, 1fr) 76px;
+  align-items: center; gap: 11px; min-height: 98px; padding: 12px;
+  border-radius: var(--radius-card); background: var(--surface-primary);
+}
+#screenToday .today-habit-card.habit-card--today-done { background: var(--completion-bg); border-color: var(--completion-border); }
+.today-habit-card__icon { display: grid; place-items: center; width: 53px; height: 53px; border-radius: 16px; border: 1px solid var(--border-soft); background: var(--accent-soft); }
+.today-habit-card:nth-child(3n + 2) .today-habit-card__icon { background: var(--surface-secondary); }
+.today-habit-card:nth-child(3n + 3) .today-habit-card__icon { background: var(--completion-bg); }
+.today-habit-card__icon .habit-illustration { width: 45px; height: 45px; }
+.today-habit-card .habit-card__info { display: grid; gap: 3px; }
+.today-habit-card .habit-card__name { margin: 0; font-size: clamp(.98rem, 3.6vw, 1.16rem); line-height: 1.2; }
+.today-habit-card .habit-card__meta { margin: 0; font-size: .73rem; }
+.today-habit-goal-check { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--completion-border); color: var(--surface-primary); font-size: .76rem; vertical-align: middle; }
+.today-habit-card__weekly { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 3px; }
+.today-habit-card__weekly small { color: var(--text-secondary); font-size: .69rem; font-weight: 800; }
+.today-habit-hearts { display: inline-flex; gap: 1px; align-items: center; }
+.today-habit-hearts .manage-heart { width: 15px; height: 15px; }
+.today-habit-extra { font-size: .68rem; font-weight: 900; color: var(--text-metric); }
+#screenToday .complete-button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; width: 76px; min-width: 76px; height: 70px; padding: 6px;
+  border-radius: 17px; background: var(--accent); border-color: var(--border-button); color: var(--accent-contrast);
+}
+#screenToday .complete-button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 82%, white); }
+#screenToday .complete-button span { font-size: 1.65rem; color: var(--accent-contrast); }
+#screenToday .complete-button strong { font: 900 .73rem/1.15 var(--font-display); white-space: nowrap; }
+#screenToday .complete-button--done { background: var(--completion-bg); border-color: var(--completion-border); color: var(--text-primary); }
+#screenToday .complete-button--done span { color: var(--heart-ink); }
+#screenToday .today-celebration { position: relative; font-size: 1rem; text-align: center; box-shadow: var(--shadow-card); animation: today-appear 220ms ease-out both; }
+@keyframes today-appear { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+/* Week hero keeps the familiar art language but does not displace the grid. */
+.week-hero { position: relative; display: flex; gap: 13px; align-items: center; min-height: 94px; padding: 14px; background: var(--surface-primary); }
+.week-hero::after { content: ''; position: absolute; inset: 0 0 0 47%; background: var(--scenery-art) center / cover no-repeat; opacity: .22; pointer-events: none; }
+.week-hero > * { position: relative; z-index: 1; }
+.week-hero__illustration { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--accent-soft); border: 1px solid var(--border-soft); }
+.week-hero__illustration svg { width: 56px; height: 56px; }
+.week-hero h2 { font-size: clamp(1.5rem, 5.5vw, 2.05rem); }
+.week-hero__subtitle { margin: 4px 0 0; color: var(--text-secondary); font-weight: 750; font-size: .8rem; }
+#screenWeek .week-toolbar { border: 2px solid var(--border-strong); background: var(--surface-primary); border-radius: var(--radius-card); padding: 10px; box-shadow: var(--shadow-card); }
+#screenWeek .week-toolbar > div { min-width: 0; flex: 1; }
+#screenWeek .week-toolbar .eyebrow { display: block; }
+#screenWeek .week-toolbar h2 { font-size: clamp(1.05rem, 4.8vw, 1.45rem); }
+#screenWeek .week-toolbar .icon-button { border-radius: 16px; background: var(--accent-soft); font-size: 1.6rem; }
+.week-jump-button { min-height: 32px; margin-top: 4px; padding: 2px 12px; font-size: .72rem; border-radius: 20px; color: var(--text-primary); background: var(--surface-secondary); }
+#screenWeek .week-summary {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+  padding: 13px; border-radius: var(--radius-card); background: var(--surface-primary);
+}
+.week-summary__hearts, .week-summary__goals { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.week-summary__hearts > span, .week-summary__goals > span { color: var(--heart-ink); font-size: 1.75rem; }
+.week-summary__goals > span { color: var(--text-metric); }
+.week-summary__hearts div, .week-summary__goals div { display: grid; gap: 0; }
+#screenWeek .week-summary strong, #screenWeek .week-summary b { font: 900 1.4rem/1.1 var(--font-display); color: var(--text-primary); }
+.week-summary small { font-size: .71rem; font-weight: 800; color: var(--text-secondary); }
+.week-summary p { grid-column: 1/-1; margin: 0; padding-top: 6px; border-top: 1px solid var(--border-soft); font-size: .75rem; color: var(--text-secondary); }
+.week-grid-panel { padding: 12px 8px 10px; background: var(--surface-primary); }
+.week-grid-heading { display: flex; justify-content: space-between; align-items: center; padding: 2px 7px 10px; gap: 9px; }
+.week-grid-heading h3 { font-size: 1.05rem; }
+.week-grid-heading p { margin: 3px 0 0; font-size: .74rem; color: var(--text-secondary); }
+.week-grid-heading > span { font-size: 1rem; color: var(--text-metric); white-space: nowrap; }
+#screenWeek .week-grid-wrap { border: 0; border-radius: 12px; padding: 0; background: var(--surface-secondary); box-shadow: none; overscroll-behavior-x: contain; }
+#screenWeek .week-grid { display: grid; width: max-content; min-width: 100%; grid-template-columns: 148px repeat(7, 55px); gap: 5px; padding: 7px; background: var(--surface-secondary); }
+#screenWeek .week-grid > div, #screenWeek .week-grid > button { border: 0; border-radius: 14px; min-height: 63px; }
+#screenWeek .week-grid__corner { position: sticky; left: 7px; z-index: 2; display: flex; align-items: center; padding: 10px; border: 1px solid var(--border-soft); background: var(--surface-primary); font-size: .69rem; }
+#screenWeek .week-grid__day { min-height: 63px; padding: 5px 2px; background: var(--surface-primary); border: 1px solid var(--border-soft); gap: 0; }
+#screenWeek .week-grid__day strong { font: 900 .9rem/1 var(--font-display); }
+#screenWeek .week-grid__day small { font-weight: 850; font-size: .77rem; }
+#screenWeek .week-grid__day--today { background: var(--accent-soft); border: 2px solid var(--selection-border); }
+.week-grid__today-pill { display: block; font-size: .57rem; font-weight: 900; line-height: 1.2; color: var(--text-metric); }
+#screenWeek .week-grid__habit { position: sticky; left: 7px; z-index: 2; display: flex; align-items: center; flex-direction: row; gap: 6px; padding: 5px 7px; background: var(--surface-primary); border: 1px solid var(--border-soft); }
+.week-grid__habit-symbol { flex: 0 0 29px; display: grid; place-items: center; width: 29px; height: 29px; background: var(--accent-soft); border-radius: 10px; }
+.week-grid__habit-symbol svg { width: 28px; height: 28px; }
+.week-grid__habit-copy { min-width: 0; display: grid; gap: 3px; }
+#screenWeek .week-grid__habit strong { font: 850 .78rem/1.13 var(--font-display); overflow-wrap: anywhere; }
+#screenWeek .week-grid__habit small { font-size: .68rem; line-height: 1.2; font-weight: 800; }
+#screenWeek .week-grid__habit--complete { border-color: var(--completion-border); background: var(--completion-bg); }
+#screenWeek .week-cell { display: grid; place-items: center; min-width: 55px; min-height: 63px; padding: 0; background: var(--surface-raised); border: 1px solid var(--border-soft); box-shadow: var(--highlight-inset); }
+#screenWeek .week-cell.week-cell--done { background: var(--week-done-bg); border-color: var(--week-done-border); }
+#screenWeek .week-cell.week-cell--today { outline: 2px solid var(--selection-border); outline-offset: -3px; }
+#screenWeek .week-cell .manage-heart { width: 30px; height: 30px; }
+#screenWeek .week-cell:hover:not(:disabled) { background: var(--accent-soft); }
+#screenWeek .week-cell:focus-visible { outline-offset: -3px; }
+.week-scroll-hint { margin: 9px 6px 0; text-align: center; font-size: .7rem; color: var(--text-secondary); }
+@media (max-width: 390px) {
+  .today-screen, .week-screen { gap: 12px; }
+  .today-habits-heading h2 { font-size: 1.28rem; }
+  .today-habits-heading h2 span { display: none; }
+  .today-hero { grid-template-columns: minmax(0,1fr) 82px; padding: 11px; }
+  .today-hero__mascot { width: 80px; height: 80px; border-radius: 23px; }
+  .today-hero h2 { font-size: clamp(1.4rem, 7vw, 1.8rem); }
+  .today-hero__eyebrow { font-size: .62rem; }
+  .today-hero__progress { gap: 6px; padding: 9px; }
+  .today-hero__progress-track { width: 63px; }
+  .today-mission-peek { grid-template-columns: 43px minmax(0,1fr) 44px; gap: 8px; padding: 10px; }
+  .today-mission-peek__icon { width: 42px; height: 42px; }
+  .today-mission-peek__icon img { width: 39px; height: 39px; }
+  #screenToday .today-habit-card { grid-template-columns: 44px minmax(0,1fr) 67px; gap: 7px; padding: 9px; min-height: 89px; }
+  .today-habit-card__icon { width: 43px; height: 43px; border-radius: 12px; }
+  .today-habit-card__icon .habit-illustration { width: 39px; height: 39px; }
+  #screenToday .complete-button { width: 67px; min-width: 67px; height: 66px; }
+  .today-habit-hearts .manage-heart { width: 12px; height: 12px; }
+  .today-habit-card__weekly small { font-size: .65rem; }
+  .week-hero { min-height: 85px; padding: 11px; }
+  .week-hero__illustration { width: 54px; height: 54px; }
+  #screenWeek .week-toolbar { padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screenToday .today-celebration { animation: none; }
+  .today-hero__progress-track > span { transition: none; }
+}

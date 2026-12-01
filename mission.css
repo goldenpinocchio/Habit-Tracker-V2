@@ -1,0 +1,123 @@
+/* Step 08 — Theme-aware mission scenery and scrapbook. All artwork is local.
+   Shared design tokens continue to own the palette, type, states and spacing. */
+.mission-world-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-width: 0; border: 2px solid var(--border-strong);
+  border-radius: var(--radius-large); background: var(--surface-primary);
+  box-shadow: var(--shadow-card), var(--highlight-inset);
+}
+.mission-world-card__art {
+  position: absolute; z-index: -2; inset: 0; pointer-events: none;
+  background: var(--scenery-art) center / cover no-repeat var(--scenery-fallback);
+  opacity: .94;
+}
+.mission-world-card::after {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: var(--mission-scene-overlay); pointer-events: none;
+}
+.mission-world-card__content {
+  position: relative; display: grid; justify-items: stretch; gap: var(--space-3);
+  padding: clamp(16px, 4vw, 26px);
+  color: var(--text-primary);
+}
+.mission-world-card__heading {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--space-3); min-width: 0; text-align: left;
+}
+.mission-world-card__heading > div { min-width: 0; }
+.mission-world-card__heading h2 {
+  margin: 0; font: 900 clamp(1.28rem, 5.2vw, 1.75rem)/1.13 var(--font-display);
+  color: var(--text-primary); text-shadow: var(--title-shadow);
+}
+.mission-target-icon { flex: 0 0 auto; width: clamp(56px, 17vw, 74px); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(55,22,56,.12)); }
+.mission-world-card__eyebrow { margin: 0 0 var(--space-1); color: var(--text-secondary); font-size: .72rem; font-weight: 900; letter-spacing: .06em; }
+.mission-world-card__range { display: block; margin-top: 5px; color: var(--text-secondary); font-size: .76rem; font-weight: 800; }
+.mission-status {
+  display: inline-flex; align-items: center; justify-self: center;
+  margin: 0; padding: 7px 13px; border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-pill); background: var(--mission-message-bg);
+  color: var(--text-primary); text-align: center; font-size: .77rem; font-weight: 900;
+}
+.mission-status--completed { background: var(--completion-bg); color: var(--completion-ink); border-color: var(--completion-border); }
+.mission-field { display: block; font: 900 .91rem/1.3 var(--font-display); }
+.mission-field span { color: var(--text-secondary); font: 700 .75rem var(--font-body); }
+.mission-field__input {
+  min-height: 90px; margin: -5px 0 0; padding: 14px 16px;
+  border: 1.5px solid var(--border-strong); border-radius: 18px;
+  background: var(--mission-form-bg); color: var(--text-primary);
+  box-shadow: var(--highlight-inset); resize: vertical; line-height: 1.5;
+}
+.mission-field__input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.mission-world-card__actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.mission-world-card__actions button { flex: 1 1 145px; min-height: 48px; font: 900 .9rem var(--font-display); border-radius: var(--radius-pill); }
+.mission-world-card__actions .mission-toggle[aria-pressed='true'] { border-color: var(--completion-border); background: var(--completion-bg); color: var(--completion-ink); }
+.mission-world-card__actions button:disabled { opacity: .56; box-shadow: none; cursor: not-allowed; }
+.mission-hint { margin: 0; color: var(--text-secondary); text-align: center; font-size: .73rem; line-height: 1.35; }
+
+/* Profile: scenic picture-book card and centered mission rather than the old split panel. */
+.profile-mission-card.mission-world-card { display: block; grid-template-columns: none; min-height: 220px; }
+.profile-mission-card .profile-mission-copy.mission-world-card__content { display: grid; padding: 20px 18px; gap: 10px; text-align: center; }
+.profile-mission-card .mission-world-card__heading { justify-content: center; }
+.profile-mission-card .profile-mission-message {
+  display: block; width: 100%; max-width: 440px; justify-self: center;
+  margin: 0; padding: 14px 18px; overflow-wrap: anywhere; white-space: pre-wrap;
+  border: 1.5px solid var(--border-soft); border-radius: 28px;
+  background: var(--mission-message-bg); color: var(--text-primary);
+  font: 850 clamp(1.06rem, 4.2vw, 1.3rem)/1.38 var(--font-display);
+  box-shadow: var(--highlight-inset);
+}
+.profile-mission-card .profile-mission-link {
+  justify-self: center; margin: 0; padding: 10px 18px; min-height: 44px;
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: var(--surface-primary); color: var(--text-link);
+  font-size: .85rem; text-align: center; box-shadow: var(--highlight-inset);
+}
+.profile-mission-card .profile-mission-link:hover { background: var(--accent-soft); color: var(--text-link-hover); }
+.profile-mission-card .profile-mission-link span { font-size: 1.15rem; }
+
+/* A real destination (not an accordion): linked from Profile, with back navigation. */
+.past-missions-launch {
+  display: flex; gap: 14px; align-items: center; width: 100%;
+  min-height: 82px; padding: 13px 18px; text-align: left;
+  border: 2px solid var(--border-strong); border-radius: var(--radius-card);
+  background: var(--surface-primary); color: var(--text-primary); box-shadow: var(--shadow-card);
+}
+.past-missions-launch:hover { background: var(--accent-soft); }
+.past-missions-launch__icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 15px; background: var(--accent-soft); font-size: 1.8rem; }
+.past-missions-launch > span:nth-child(2) { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.past-missions-launch strong { font: 900 1.13rem var(--font-display); }
+.past-missions-launch small { color: var(--text-secondary); font-size: .76rem; }
+.past-missions-launch__arrow { font-size: 2rem; }
+.missions-screen { gap: 16px; }
+.past-missions-top { display: flex; align-items: center; gap: 14px; padding: 13px; border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); background: var(--surface-identity); box-shadow: var(--shadow-soft); }
+.past-missions-top h2 { font: 900 clamp(1.3rem, 5.3vw, 1.9rem) var(--font-display); }
+.past-missions-top .mission-back { flex: 0 0 auto; min-height: 46px; padding: 8px 12px; }
+.past-missions-intro { margin: 0; padding: 12px 16px; border-radius: var(--radius-control); background: var(--surface-identity); color: var(--text-secondary); line-height: 1.5; }
+.past-missions-list { display: grid; gap: 14px; }
+.past-mission-card {
+  display: grid; gap: 10px; min-width: 0; padding: 18px;
+  border: 2px solid var(--border-strong); border-radius: var(--radius-card);
+  background: var(--surface-primary); box-shadow: var(--shadow-card);
+}
+.past-mission-card--complete { border-color: var(--completion-border); }
+.past-mission-card__date { color: var(--text-secondary); margin: 0; font-size: .77rem; font-weight: 850; }
+.past-mission-card .mission-status { justify-self: start; }
+.past-mission-card h3 { margin: 0; color: var(--text-primary); font: 900 1.2rem/1.3 var(--font-display); white-space: pre-wrap; overflow-wrap: anywhere; }
+.past-mission-card__reflection { display: grid; gap: 4px; margin: 0; padding: 13px; border-radius: 16px; background: var(--surface-secondary); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
+.past-mission-card__reflection strong { font-size: .78rem; color: var(--text-secondary); }
+.past-mission-card__edit { justify-self: start; min-height: 44px; padding: 8px 14px; font-size: .8rem; }
+.past-missions-empty { display: grid; justify-items: center; gap: 9px; padding: 35px 20px; border-radius: var(--radius-card); background: var(--surface-primary); border: 2px dashed var(--border-strong); text-align: center; }
+.past-missions-empty > span { font-size: 2.2rem; color: var(--accent); }
+.past-missions-empty strong { font: 900 1.2rem var(--font-display); }
+.past-missions-empty p { margin: 0; color: var(--text-secondary); }
+@media (max-width: 350px) {
+  .mission-world-card__heading { gap: 7px; }
+  .mission-target-icon { width: 53px; }
+  .mission-world-card__content { padding: 15px 12px; }
+  .profile-mission-card .profile-mission-copy.mission-world-card__content { padding: 15px 11px; }
+  .past-missions-top { gap: 8px; }
+  .past-missions-top .mission-back { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-world-card *, .past-missions-launch, .past-mission-card { animation: none; transition: none; }
+}

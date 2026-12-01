@@ -1,0 +1,213 @@
+/* Step 06: One set of semantic design roles, three complete skins.
+   Stored IDs stay berry / mint / sky for backward compatibility. */
+:root {
+  color-scheme: light;
+  /* Reference-palette anchors remain stable regardless of the active skin. */
+  --color-sakura: #F8BBD8;
+  --color-surface: #FFF5EF;
+  --color-ink: #371638;
+  --color-pink: #F34F96;
+  --color-green: #A9D77A;
+  --color-lavender: #DCCCF9;
+  --color-peach: #FFD4B6;
+  --color-yellow: #FFE58C;
+  --color-mauve: #AF6C93;
+  --color-muted: #704866;
+  --color-outline: #AF6C93;
+  --color-outline-soft: #E5BDCD;
+  --color-soft-pink: #FFE0EB;
+  --color-white: #FFFFFF;
+  --color-danger: #A72B59;
+  --color-success: #386328;
+
+  /* Semantic roles shared by every current and future screen. */
+  --page-background: #F8BBD8;
+  --app-background: linear-gradient(180deg, #F8BBD8, #F5A4CE);
+  --scenery-art: url('assets/themes/sakura.svg');
+  --scenery-overlay: linear-gradient(180deg, rgba(248,187,216,.05), rgba(248,187,216,.35) 42%, #F8BBD8 100%);
+  --scenery-fallback: #F8BBD8;
+  --scenery-decoration: '✿  ✦  ♡';
+  --decoration-color: rgba(109, 41, 87, .58);
+  --surface-primary: #FFF5EF;
+  --surface-secondary: #FFE9F2;
+  --surface-raised: #FFFCF8;
+  --surface-identity: rgba(255,245,239,.95);
+  --surface-nav: rgba(255,245,239,.97);
+  --text-primary: #371638;
+  --text-secondary: #704866;
+  --text-link: #8A235F;
+  --text-link-hover: #5B1541;
+  --text-metric: #AA2861;
+  --accent: #F34F96;
+  --accent-soft: #FFE0EB;
+  --accent-contrast: #371638;
+  --border-strong: #AF6C93;
+  --border-soft: #E5BDCD;
+  --border-button: #A54277;
+  --selection-border: #F34F96;
+  --selection-bg: #FFEDF5;
+  --selection-check-text: #371638;
+  --completion-bg: #E5F4CC;
+  --completion-border: #769B5C;
+  --completion-ink: #386328;
+  --heart-ink: #BB235E;
+  --heart-muted: #9E6987;
+  --week-done-bg: #FFE6F0;
+  --week-done-border: #C55889;
+  --complete-button-bg: #FFE4F0;
+  --complete-button-border: #B84A7A;
+  --avatar-tile-bg: #FCE0E9;
+  --avatar-hover-bg: #FFE7F1;
+  --hero-overlay: linear-gradient(180deg, transparent, rgba(55,22,56,.12));
+  --title-shadow: 0 2px 0 rgba(255,255,255,.55);
+  --button-hover: #FFE0EB;
+  --field-placeholder: #855D78;
+  --danger-bg: #FFE3E8;
+  --danger-border: #BA5571;
+  --danger-ink: #822344;
+  --toast-shadow: rgba(55,22,56,.28);
+  --focus-ring: #5429A2;
+  --theme-meta-color: #F8BBD8;
+  --mission-scene-overlay: linear-gradient(180deg, rgba(255,245,239,.10), rgba(255,245,239,.68) 46%, rgba(255,245,239,.94) 100%);
+  --mission-message-bg: rgba(255,250,250,.93);
+  --mission-form-bg: rgba(255,252,248,.97);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 28px;
+  --space-8: 32px; --space-10: 40px;
+  --radius-sm: 12px; --radius-control: 18px; --radius-card: 24px;
+  --radius-large: 28px; --radius-pill: 999px; --border-width: 2px;
+  --shadow-soft: 0 8px 18px rgba(84,27,65,.10);
+  --shadow-card: 0 5px 0 rgba(139,69,110,.22), 0 11px 20px rgba(84,27,65,.10);
+  --shadow-button: 0 4px 0 rgba(117,38,80,.28), 0 8px 12px rgba(84,27,65,.10);
+  --shadow-popup: 0 18px 56px rgba(55,22,56,.28);
+  --highlight-inset: inset 0 2px 0 rgba(255,255,255,.76);
+  --font-display: 'Arial Rounded MT Bold', 'Comfortaa', 'Trebuchet MS', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Trebuchet MS', 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-sm: .82rem; --font-size-body: 1rem;
+  --font-size-heading: clamp(1.3rem, 5.5vw, 1.65rem);
+  --font-size-title: clamp(1.45rem, 5.7vw, 2.15rem);
+  --line-body: 1.45; --touch-min: 44px;
+  --motion-fast: 140ms; --motion-normal: 230ms;
+  --motion-ease: cubic-bezier(.2, .75, .3, 1);
+}
+
+/* Meadow: airy cream cards, moss ink, wildflowers and green tactile controls. */
+:root[data-theme='mint'] {
+  color-scheme: light;
+  --page-background: #DCEFCF;
+  --app-background: linear-gradient(180deg, #DCEFCF, #B8DDAD);
+  --scenery-art: url('assets/themes/meadow.svg');
+  --scenery-overlay: linear-gradient(180deg, rgba(220,239,207,.06), rgba(220,239,207,.30) 40%, #DCEFCF 100%);
+  --scenery-fallback: #DCEFCF;
+  --mission-scene-overlay: linear-gradient(180deg, rgba(255,249,233,.13), rgba(255,249,233,.72) 48%, rgba(255,249,233,.96) 100%);
+  --mission-message-bg: rgba(255,252,240,.96);
+  --mission-form-bg: rgba(255,253,245,.97);
+  --scenery-decoration: '✿  ☀  ❀';
+  --decoration-color: #52784F;
+  --surface-primary: #FFF9E9;
+  --surface-secondary: #F0F7DD;
+  --surface-raised: #FFFDF5;
+  --surface-identity: rgba(255,249,233,.96);
+  --surface-nav: rgba(255,249,233,.97);
+  --text-primary: #243B2B;
+  --text-secondary: #466149;
+  --text-link: #285B32;
+  --text-link-hover: #193F26;
+  --text-metric: #386E3C;
+  --accent: #88C96B;
+  --accent-soft: #E3F5D9;
+  --accent-contrast: #17381C;
+  --border-strong: #739A80;
+  --border-soft: #C3D6B7;
+  --border-button: #4E874F;
+  --selection-border: #367742;
+  --selection-bg: #E3F5D9;
+  --selection-check-text: #FFFFFF;
+  --completion-bg: #DCF1C5;
+  --completion-border: #4C8451;
+  --completion-ink: #285B32;
+  --heart-ink: #A63262;
+  --heart-muted: #7F8B72;
+  --week-done-bg: #D6EFC2;
+  --week-done-border: #518E59;
+  --complete-button-bg: #E5F5CF;
+  --complete-button-border: #518E59;
+  --avatar-tile-bg: #DFF1D4;
+  --avatar-hover-bg: #DFF2D0;
+  --hero-overlay: linear-gradient(180deg, transparent, rgba(21,66,43,.17));
+  --title-shadow: 0 2px 0 rgba(255,255,255,.58);
+  --button-hover: #DDF3D3;
+  --field-placeholder: #5A7758;
+  --focus-ring: #265F3C;
+  --theme-meta-color: #DCEFCF;
+  --shadow-soft: 0 8px 18px rgba(40,80,51,.11);
+  --shadow-card: 0 5px 0 rgba(84,133,79,.25), 0 11px 20px rgba(38,83,50,.10);
+  --shadow-button: 0 4px 0 rgba(65,112,70,.33), 0 8px 12px rgba(35,75,44,.10);
+  --shadow-popup: 0 18px 56px rgba(28,65,35,.27);
+}
+
+/* Dreamland: dark, accessible surfaces with luminous lavender highlights. */
+:root[data-theme='sky'] {
+  color-scheme: dark;
+  --page-background: #222047;
+  --app-background: linear-gradient(180deg, #35305F, #242043);
+  --scenery-art: url('assets/themes/dreamland.svg');
+  --scenery-overlay: linear-gradient(180deg, rgba(34,29,85,.05), rgba(34,29,85,.36) 39%, #302951 100%);
+  --mission-scene-overlay: linear-gradient(180deg, rgba(34,32,71,.13), rgba(40,36,78,.82) 49%, rgba(40,36,78,.97) 100%);
+  --mission-message-bg: rgba(48,41,81,.96);
+  --mission-form-bg: rgba(48,41,81,.98);
+  --scenery-fallback: #302951;
+  --scenery-decoration: '✦  ☾  ✧';
+  --decoration-color: #F5E0A7;
+  --surface-primary: #302951;
+  --surface-secondary: #3B345F;
+  --surface-raised: #453D6A;
+  --surface-identity: rgba(44,37,81,.96);
+  --surface-nav: rgba(38,32,74,.97);
+  --text-primary: #FAF4FF;
+  --text-secondary: #DDD3F0;
+  --text-link: #F0D3FF;
+  --text-link-hover: #FFFFFF;
+  --text-metric: #E1BEFF;
+  --accent: #C9A1FA;
+  --accent-soft: #4C4077;
+  --accent-contrast: #24143D;
+  --border-strong: #BDA8ED;
+  --border-soft: #74639C;
+  --border-button: #9B75DD;
+  --selection-border: #E0BEFF;
+  --selection-bg: #4F3D79;
+  --selection-check-text: #24143D;
+  --completion-bg: #433C73;
+  --completion-border: #B8ACE8;
+  --completion-ink: #E4DFF9;
+  --heart-ink: #FF9BC4;
+  --heart-muted: #E6D2E6;
+  --week-done-bg: #554378;
+  --week-done-border: #D3B0F8;
+  --complete-button-bg: #463B73;
+  --complete-button-border: #C5A5F0;
+  --avatar-tile-bg: #4B4275;
+  --avatar-hover-bg: #514476;
+  --hero-overlay: linear-gradient(180deg, transparent, rgba(27,20,61,.42));
+  --title-shadow: 0 2px 0 rgba(27,20,61,.65);
+  --button-hover: #514477;
+  --field-placeholder: #DDD1EB;
+  --danger-bg: #5A314E;
+  --danger-border: #E29BB8;
+  --danger-ink: #FFE5EF;
+  --color-danger: #FFD6E1;
+  --color-success: #D9F3B6;
+  --focus-ring: #FFE8A9;
+  --theme-meta-color: #302951;
+  --shadow-soft: 0 8px 18px rgba(11,9,32,.38);
+  --shadow-card: 0 5px 0 rgba(17,12,45,.56), 0 11px 20px rgba(13,11,35,.32);
+  --shadow-button: 0 4px 0 rgba(17,12,45,.60), 0 8px 12px rgba(13,11,35,.28);
+  --shadow-popup: 0 18px 56px rgba(13,10,35,.60);
+  --highlight-inset: inset 0 2px 0 rgba(241,224,255,.17);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-normal: 0ms; }
+}

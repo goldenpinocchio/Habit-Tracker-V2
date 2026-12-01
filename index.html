@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="berry">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8BBD8" />
+  <title>Weekly Habit Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <script>
+    // No writes: restore the selected color before CSS loads to avoid theme flash.
+    try {
+      const profile = JSON.parse(localStorage.getItem('habit-planner-v2'))?.profile;
+      if (['berry', 'mint', 'sky'].includes(profile?.theme)) document.documentElement.dataset.theme = profile.theme;
+    } catch (_) { /* Existing corruption recovery is handled by app.js. */ }
+  </script>
+  <link rel="stylesheet" href="design-tokens.css?v=2" />
+  <link rel="stylesheet" href="components.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="phase3-profile.css?v=9" />
+  <link rel="stylesheet" href="mission.css?v=1" />
+  <link rel="stylesheet" href="progress.css?v=1" />
+  <link rel="stylesheet" href="achievements.css?v=1" />
+  <link rel="stylesheet" href="monthly.css?v=1" />
+  <link rel="stylesheet" href="today-week.css?v=2" />
+</head>
+<body>
+  <section id="storageWarning" class="storage-warning" role="alert" hidden>
+    <strong>We couldn't safely read your saved tracker.</strong>
+    <p id="storageWarningDetail">Your existing data is being preserved.</p>
+    <p>Editing is paused to prevent data loss. Download the raw data, then import a known-good backup or recover the saved JSON manually.</p>
+    <div class="button-row"><button id="downloadDamagedStorage" type="button">Download raw data</button><label class="secondary file-button">Import a valid backup<input id="recoveryImport" type="file" accept="application/json" /></label></div>
+  </section>
+  <main class="app-shell" data-theme="sunny">
+    <header class="app-header">
+      <div><h1 id="pageTitle">Wednesday, November 4</h1></div>
+      <div id="headerHeartCount" class="header-hearts" aria-label="Today’s completed habits">♥ 0 / 0</div>
+    </header>
+
+    <section id="screenToday" class="screen today-screen" aria-labelledby="todayGreeting">
+      <header class="today-hero" aria-labelledby="todayGreeting">
+        <div class="today-hero__scene" aria-hidden="true"></div>
+        <div class="today-hero__copy">
+          <p class="today-hero__eyebrow">✿ Your little everyday adventure</p>
+          <h2 id="todayGreeting">Hi, friend! <span aria-hidden="true">♡</span></h2>
+          <p id="todayDate" class="today-hero__date"></p>
+          <p class="today-hero__encouragement">Every little heart counts.</p>
+        </div>
+        <div class="today-hero__mascot" role="img" aria-label="A happy frog artist wearing a pink beret">
+          <img src="assets/avatars/frog-artist.png" alt="" width="116" height="116" onerror="this.hidden=true" />
+          <span aria-hidden="true">🐸</span>
+        </div>
+        <div class="today-hero__progress" role="group" aria-label="Today's completion summary">
+          <span class="today-hero__progress-icon" aria-hidden="true">♥</span>
+          <div class="today-hero__progress-copy"><strong id="todayProgressCount">0 of 0</strong><small id="todayProgressMessage">habit check-ins today</small></div>
+          <div class="today-hero__progress-track" role="progressbar" aria-label="Today's habits completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="todayProgressFill"></span></div>
+        </div>
+      </header>
+      <section class="today-mission-peek" aria-labelledby="todayMissionHeading">
+        <div class="today-mission-peek__icon" aria-hidden="true"><img src="assets/mission-target.svg" alt="" width="46" height="46" onerror="this.hidden=true" /></div>
+        <div class="today-mission-peek__copy"><h3 id="todayMissionHeading">This Week’s Mission</h3><p id="todayMissionText">Set your little adventure for the week.</p><small id="todayMissionState">A fresh week, a fresh start</small></div>
+        <button type="button" id="todayMissionOpen" class="today-mission-peek__open" aria-label="View and edit this week's mission">›</button>
+      </section>
+      <div class="section-heading today-habits-heading"><div><p class="today-section-kicker">A little progress, every day</p><h2>Today's Habits <span aria-hidden="true">✿</span></h2></div><button class="text-button" data-action="open-habit-manager">+ Add / Edit</button></div>
+      <div id="todayHabits" class="today-list"></div>
+      <div id="todayEmpty" class="empty-state" hidden><div class="empty-illustration">✦</div><h2>Let’s create your first habit.</h2><p class="subtle">Choose one small thing you want to keep showing up for.</p><button class="primary" data-action="add-habit">Create Habit</button></div>
+      <div id="todayCelebration" class="today-celebration" role="status" aria-live="polite" hidden><span class="celebration-spark" aria-hidden="true">✦</span><strong id="celebrationText">Nice work!</strong><span class="celebration-spark" aria-hidden="true">✦</span></div>
+    </section>
+
+    <section id="screenWeek" class="screen week-screen" aria-labelledby="weekHeading" hidden>
+      <header class="week-hero" aria-label="Weekly planner">
+        <div class="week-hero__illustration" aria-hidden="true"><svg viewBox="0 0 64 64" width="62" height="62" fill="none"><rect x="8" y="14" width="48" height="44" rx="11" fill="#FFF5EF" stroke="#371638" stroke-width="3.2"/><path d="M9 28h46" stroke="#371638" stroke-width="3"/><path d="M21 9v13M43 9v13" stroke="#371638" stroke-width="5" stroke-linecap="round"/><path d="M21 39c0-5 7-7 11-2 4-5 11-3 11 2 0 6-11 12-11 12S21 45 21 39Z" fill="#F34F96" stroke="#371638" stroke-width="2"/></svg></div>
+        <div><p class="week-hero__eyebrow">Seven days of tiny victories</p><h2>My Week <span aria-hidden="true">✿</span></h2><p class="week-hero__subtitle">Every check-in is a little win.</p></div>
+      </header>
+      <div class="week-toolbar" role="group" aria-label="Weekly date navigation"><button class="icon-button" data-action="prev-week" aria-label="Previous week">‹</button><div><p class="eyebrow">Week of</p><h2 id="weekHeading" aria-live="polite"></h2><button id="weekJumpToToday" type="button" class="week-jump-button" aria-label="Return to current calendar week">This week</button></div><button class="icon-button" data-action="next-week" aria-label="Next week">›</button></div>
+      <div id="weekSummary" class="week-summary" role="status" aria-live="polite"></div>
+      <div class="week-grid-panel">
+        <div class="week-grid-heading"><div><h3>My Habit Garden</h3><p>Tap a heart to record or correct a day.</p></div><span aria-hidden="true">♥ ✿ ♥</span></div>
+        <div class="week-grid-wrap" role="region" aria-label="Scrollable seven-day habit tracker" tabindex="0"><div id="weekGrid" class="week-grid" role="group" aria-label="Weekly habit progress"></div></div>
+        <p class="week-scroll-hint">Swipe sideways to see every day <span aria-hidden="true">↔</span></p>
+      </div>
+      <article class="mission-editor mission-world-card" aria-labelledby="weekMissionHeading">
+        <div class="mission-world-card__art" aria-hidden="true"></div>
+        <div class="mission-world-card__content">
+          <div class="mission-world-card__heading"><img class="mission-target-icon" src="assets/mission-target.svg" width="68" height="68" alt="" /><div><p class="mission-world-card__eyebrow">A little adventure</p><h2 id="weekMissionHeading">This Week’s Mission</h2><span id="weekMissionRange" class="mission-world-card__range"></span></div></div>
+          <p id="weekMissionStatus" class="mission-status" role="status" aria-live="polite"></p>
+          <label class="mission-field" for="missionInput">My mission</label>
+          <textarea id="missionInput" class="mission-field__input" rows="3" maxlength="500" placeholder="Go outside every day this week..."></textarea>
+          <label class="mission-field" for="missionReflection">Weekly reflection <span>(optional)</span></label>
+          <textarea id="missionReflection" class="mission-field__input" rows="3" maxlength="1500" placeholder="What did I learn? What made me smile?"></textarea>
+          <div class="mission-world-card__actions"><button id="saveMission" class="secondary mission-save" type="button">Save mission</button><button id="toggleMissionCompletion" class="primary mission-toggle" type="button" aria-pressed="false">Mark complete</button></div>
+          <p class="mission-hint">Missions are personal adventures. Completing habits won’t mark a mission done automatically.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="screenMonthly" class="screen monthly-screen" aria-labelledby="monthlyHeading" hidden>
+      <header class="monthly-hero">
+        <div class="monthly-hero__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="62" height="62" fill="none"><rect x="6" y="14" width="52" height="45" rx="10" fill="#FFF5EF" stroke="#371638" stroke-width="3"/><path d="M6 27h52" stroke="#371638" stroke-width="3"/><path d="M20 6v14M44 6v14" stroke="#371638" stroke-width="5" stroke-linecap="round"/><path d="m25 42 6 6 11-14" stroke="#F34F96" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m49 5 2 3 3-2-2 4 3 2-4 1-1 4-2-4-4-1 4-2z" fill="#FFE58C" stroke="#371638" stroke-width="1.5"/></svg>
+        </div>
+        <div><p class="monthly-hero__eyebrow">A little love, every day</p><h2 id="monthlyHeading">My Month <span aria-hidden="true">✿</span></h2><p class="monthly-hero__caption">Every heart has a story.</p></div>
+      </header>
+      <section class="monthly-panel" aria-labelledby="monthlyCalendarHeading">
+        <div class="monthly-toolbar" role="group" aria-label="Monthly calendar navigation">
+          <button id="monthlyPrev" type="button" class="monthly-period-button" aria-label="Previous month">‹</button>
+          <h3 id="monthlyCalendarHeading" aria-live="polite"></h3>
+          <button id="monthlyNext" type="button" class="monthly-period-button" aria-label="Next month">›</button>
+        </div>
+        <p id="monthlyCalendarInstructions" class="monthly-calendar-instructions">Choose a date to see the habits you completed. Each heart is a recorded check-in.</p>
+        <div id="monthlyCalendar" class="monthly-calendar" role="group" aria-label="Monday-start monthly calendar" aria-describedby="monthlyCalendarInstructions"></div>
+        <div class="monthly-legend" aria-label="Completion intensity"><span>Daily hearts</span><span class="monthly-legend__level monthly-level--0">0</span><span class="monthly-legend__level monthly-level--1">1</span><span class="monthly-legend__level monthly-level--2">2</span><span class="monthly-legend__level monthly-level--3">3+</span></div>
+      </section>
+      <section class="monthly-panel monthly-summary" aria-labelledby="monthlySummaryHeading">
+        <h3 id="monthlySummaryHeading" class="monthly-section-heading"><span aria-hidden="true">✦</span> This Month's Little Victories</h3>
+        <div class="monthly-summary__grid">
+          <div class="monthly-summary__stat"><span aria-hidden="true">♥</span><strong id="monthlyTotalHearts">0</strong><small>Hearts earned</small></div>
+          <div class="monthly-summary__stat"><span aria-hidden="true">☀</span><strong id="monthlyActiveDays">0</strong><small>Active days</small></div>
+          <div class="monthly-summary__stat"><span aria-hidden="true">★</span><strong id="monthlyCompletedGoals">0</strong><small>Weekly goals</small></div>
+        </div>
+        <p class="monthly-summary__method">Weekly goals are assigned to the month their Monday-start week begins. Only saved historical targets count.</p>
+        <p id="monthlyLegacyNote" class="monthly-summary__method" hidden>Some older weeks have unknown original goals, so this number may understate your accomplishments.</p>
+      </section>
+    </section>
+
+    <section id="screenProfile" class="screen profile-screen" aria-labelledby="profileHeading" hidden>
+      <section class="profile-hero" aria-labelledby="profileHeading">
+        <div class="profile-hero__art profile-art-placeholder" role="img" aria-label="Pastel frog resting in a flower meadow">
+          <span class="profile-art-placeholder__sun"></span>
+          <span class="profile-art-placeholder__cloud profile-art-placeholder__cloud--one"></span>
+          <span class="profile-art-placeholder__cloud profile-art-placeholder__cloud--two"></span>
+          <span class="profile-art-placeholder__hill"></span>
+          <span class="profile-art-placeholder__frog" aria-hidden="true">🐸</span>
+          <span class="profile-art-placeholder__flowers" aria-hidden="true">✿ · ✦ · ✿</span>
+        </div>
+        <div class="profile-identity">
+          <div id="profileAvatar" class="avatar avatar--profile" role="img" aria-label="Frog artist avatar">🐸</div>
+          <div><p class="eyebrow">My profile</p><h2 id="profileHeading"><span id="profileSummary">Friend</span></h2><p id="profileTaglineDisplay" class="profile-identity__tagline">Growing one good day at a time.</p></div>
+        </div>
+      </section>
+
+      <section class="profile-stats" aria-label="Your habit statistics">
+        <div class="profile-stats__grid">
+          <article class="profile-stat profile-stat--hearts">
+            <svg class="profile-stat__icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+              <path d="M24 42 7.8 26.3C-3 15.5 9.2 1 20.6 10.3L24 13.5l3.4-3.2C38.8 1 51 15.5 40.2 26.3L24 42Z" fill="#F34F96" stroke="#703050" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M10.8 15.5c1.8-4.4 6.9-5.4 10.4-1.3" stroke="#FFD5E5" stroke-width="3.7" stroke-linecap="round"/>
+            </svg>
+            <strong id="profileTotalHearts">0</strong><small>Total Hearts</small>
+          </article>
+          <article class="profile-stat profile-stat--streak">
+            <svg class="profile-stat__icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+              <path d="M24 44C11.8 44 7.6 35.2 9.6 27.1c1-4.3 4.4-8.5 6.7-10.5.7 5 4.2 6.6 4.5 6.7C23 17 29 13.1 27 4c9.8 7.5 14.5 14.6 13.6 24.5C39.7 37.6 34 44 24 44Z" fill="#FFAE38" stroke="#743957" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M25 42c-6.3 0-9.9-4.4-8.4-10.1.6-2.5 2.6-4.3 5.2-7.4.6 3.4 2 4.3 2.6 4.7 2.4-3 3.9-5.7 4.3-8.3 5.3 6.5 7.5 11.7 5.5 15.9-1.4 3.2-4.8 5.2-9.2 5.2Z" fill="#FFE58C"/>
+            </svg>
+            <strong id="profileDailyStreak">0</strong><small>Current Streak</small>
+          </article>
+          <article class="profile-stat profile-stat--weeks">
+            <svg class="profile-stat__icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="9" width="40" height="35" rx="6" fill="#DCCCF9" stroke="#66305E" stroke-width="2.5"/>
+              <path d="M4 19h40" stroke="#66305E" stroke-width="2.5"/>
+              <path d="M14 5v9M34 5v9" stroke="#66305E" stroke-width="4" stroke-linecap="round"/>
+              <rect x="11" y="25" width="6" height="6" rx="1.5" fill="#F34F96"/>
+              <rect x="21" y="25" width="6" height="6" rx="1.5" fill="#9272CA"/>
+              <rect x="31" y="25" width="6" height="6" rx="1.5" fill="#F34F96"/>
+              <rect x="11" y="34" width="6" height="5" rx="1.5" fill="#9272CA"/>
+              <rect x="21" y="34" width="6" height="5" rx="1.5" fill="#9272CA"/>
+            </svg>
+            <strong id="profileWeeksTracked">0</strong><small>Weeks Tracked</small>
+          </article>
+          <article class="profile-stat profile-stat--goals" aria-describedby="profileGoalsMethod">
+            <svg class="profile-stat__icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+              <path d="m24 4 6.3 12.7 14 2-10.2 10 2.5 14.1L24 36.2 11.4 42.8l2.5-14.1-10.2-10 14-2L24 4Z" fill="#FFE58C" stroke="#753B54" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="m19 17 4.2-7.9" stroke="#FFF9D7" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+            <strong id="profileCompletedGoals">0</strong><small>Goals Completed</small>
+          </article>
+        </div>
+        <p class="profile-stats__note" id="profileGoalsMethod" hidden>Goals Completed includes only weekly targets saved at the time. Some older weeks have unknown targets, so earlier achievements may not be included.</p>
+      </section>
+
+      <section class="profile-achievements card" aria-labelledby="profileAchievementsHeading">
+        <div class="profile-achievements__heading"><div><p class="eyebrow">Your little victories</p><h2 id="profileAchievementsHeading">Badge Collection ✦</h2><p id="achievementsPreviewCount">0 of 10 badges</p></div><span class="profile-achievements__sparkle" aria-hidden="true">✿</span></div>
+        <div id="achievementsPreview" class="achievement-preview" role="list" aria-label="Your achievement badge preview"></div>
+        <button type="button" class="profile-achievements__more" data-action="open-achievements">View all achievements <span aria-hidden="true">›</span></button>
+      </section>
+
+      <section class="profile-mission-card mission-world-card" aria-labelledby="profileMissionHeading">
+        <div class="mission-world-card__art" aria-hidden="true"></div>
+        <div class="profile-mission-copy mission-world-card__content">
+          <div class="mission-world-card__heading"><img class="mission-target-icon" src="assets/mission-target.svg" alt="" width="68" height="68" /><div><h2 id="profileMissionHeading">This Week’s Mission</h2><span id="profileMissionRange" class="mission-world-card__range"></span></div></div>
+          <p id="profileMissionStatus" class="mission-status" role="status" aria-live="polite"></p>
+          <blockquote id="profileMission" class="profile-mission-message"></blockquote>
+          <button class="profile-mission-link" id="profileMissionLink" type="button">View &amp; edit this week <span aria-hidden="true">›</span></button>
+        </div>
+      </section>
+
+      <details class="card profile-form profile-edit-card">
+        <summary><span><small>Personalize</small>Edit name, avatar &amp; colors</span><b aria-hidden="true">＋</b></summary>
+        <div class="profile-edit-card__fields"><label>Display name<input id="profileName" type="text" maxlength="30" placeholder="Alex" /></label><label>Profile tagline<input id="profileTagline" type="text" maxlength="90" placeholder="Growing one good day at a time." /></label><div class="avatar-settings"><p class="field-label">Choose your avatar</p><div id="avatarOptions" class="avatar-choice-grid" role="group" aria-label="Illustrated avatars"></div><details id="legacyAvatars" class="legacy-avatars"><summary>Classic emoji avatars</summary><div id="legacyAvatarOptions" class="avatar-choice-grid avatar-choice-grid--classic" role="group" aria-label="Classic emoji avatars"></div></details><p id="avatarSelectionStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="theme-settings"><p class="field-label">Choose your world</p><div id="themeOptions" class="choice-row--themes" role="group" aria-label="Visual theme"></div><p id="themeSelectionStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></div></div>
+      </details>
+
+      <section class="card manage-card profile-manage-card"><div class="section-heading"><div><p class="eyebrow">Your routine</p><h2>Manage habits</h2></div><button class="profile-add-button" data-action="add-habit">＋ Add habit</button></div><div id="manageHabits" class="manage-habit-list" aria-label="Manage your habits"></div></section>
+      <button type="button" class="card progress-launch" id="openProgress" data-action="open-progress"><span class="progress-launch__icon" aria-hidden="true">▥</span><span><strong>My Progress</strong><small>See how far you've grown</small></span><span class="progress-launch__arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="card past-missions-launch" id="openMissionHistory" data-action="open-past-missions"><span class="past-missions-launch__icon" aria-hidden="true">📖</span><span><strong>Past Missions</strong><small>Remember your little adventures</small></span><span class="past-missions-launch__arrow" aria-hidden="true">›</span></button>
+      <details class="card settings-card profile-secondary-card"><summary>Backup &amp; restore <span>›</span></summary><p class="subtle">Your tracker stays on this device. Export a backup if you want to keep a copy.</p><div class="button-row"><button id="exportBackup" class="secondary">Export backup</button><button id="restoreRollback" class="secondary" type="button">Restore previous backup</button><label class="secondary file-button">Import backup<input id="importBackup" type="file" accept="application/json" /></label></div></details>
+    </section>
+
+    <section id="screenProgress" class="screen progress-screen" aria-labelledby="progressHeading" hidden>
+      <header class="progress-top">
+        <button type="button" class="secondary progress-back" data-action="close-progress" aria-label="Back to Profile">‹ <span>Profile</span></button>
+        <div><p class="progress-eyebrow">Your little victories</p><h2 id="progressHeading">My Progress ✦</h2></div>
+      </header>
+      <p class="progress-intro">Every heart is a moment you showed up. Here's the story your habits are telling.</p>
+      <section class="progress-panel progress-overview" aria-labelledby="progressOverviewHeading">
+        <h3 id="progressOverviewHeading" class="progress-section-title"><span aria-hidden="true">💗</span> Lifetime Overview</h3>
+        <div class="progress-overview__grid">
+          <div class="progress-overview__stat"><strong id="progressTotalHearts">0</strong><span>Total Hearts</span></div>
+          <div class="progress-overview__stat"><strong id="progressCurrentStreak">0</strong><span>Current Streak</span></div>
+          <div class="progress-overview__stat"><strong id="progressLongestStreak">0</strong><span>Longest Streak</span></div>
+          <div class="progress-overview__stat"><strong id="progressWeeksTracked">0</strong><span>Weeks Tracked</span></div>
+          <div class="progress-overview__stat"><strong id="progressGoalsCompleted">0</strong><span>Goals Completed</span></div>
+        </div>
+        <p id="progressLegacyNote" class="progress-method-note" hidden>Some older weeks don't have recorded goals. Their hearts count, but unverified goal achievements aren't included.</p>
+      </section>
+      <section id="achievementsSection" class="progress-panel achievements-panel" aria-labelledby="achievementsHeading">
+        <div class="achievement-section-heading"><div><p class="progress-eyebrow">Collect happy little milestones</p><h3 id="achievementsHeading" class="progress-section-title"><span aria-hidden="true">🏅</span> Achievements</h3></div><strong id="achievementsCount">0 / 10 unlocked</strong></div>
+        <p class="progress-explain">Badges celebrate what you've already done, not what you must do tomorrow. Earlier milestones are recognized on upgrade rather than backdated.</p>
+        <div id="achievementsGrid" class="achievements-grid" role="list" aria-label="Achievement badges"></div>
+      </section>
+      <section class="progress-panel" aria-labelledby="progressCalendarHeading">
+        <div class="progress-section-heading"><h3 id="progressCalendarHeading" class="progress-section-title"><span aria-hidden="true">🌸</span> Monthly Activity</h3></div>
+        <div class="progress-period-controls" role="group" aria-label="Calendar month navigation">
+          <button type="button" class="progress-period-button" id="progressPrevMonth" aria-label="Previous month">‹</button>
+          <strong id="progressMonthLabel" aria-live="polite"></strong>
+          <button type="button" class="progress-period-button" id="progressNextMonth" aria-label="Next month">›</button>
+        </div>
+        <p id="progressCalendarDescription" class="progress-explain">Shaded days show habit completions, including archived habits.</p>
+        <div class="progress-calendar" id="progressCalendar" role="group" aria-label="Monthly activity calendar"></div>
+        <div class="progress-legend" aria-label="Daily completion intensity"><span>Fewer</span><span class="progress-level progress-level--0" title="None"></span><span class="progress-level progress-level--1" title="1 completion"></span><span class="progress-level progress-level--2" title="2 completions"></span><span class="progress-level progress-level--3" title="3 or more completions"></span><span>More</span></div>
+      </section>
+      <section class="progress-panel" aria-labelledby="progressHabitHeading">
+        <h3 id="progressHabitHeading" class="progress-section-title"><span aria-hidden="true">🌱</span> Habit Journeys</h3>
+        <p class="progress-explain">Current-week progress uses that week's recorded target. Historical goal rates only use verified targets.</p>
+        <div id="progressHabits" class="progress-habit-list"></div>
+      </section>
+      <section class="progress-panel" aria-labelledby="progressChartHeading">
+        <h3 id="progressChartHeading" class="progress-section-title"><span aria-hidden="true">⭐</span> Hearts Over Time</h3>
+        <div class="progress-period-controls" role="group" aria-label="Weekly chart navigation">
+          <button type="button" class="progress-period-button" id="progressOlderWeeks" aria-label="Show eight earlier weeks">‹</button>
+          <strong id="progressChartRange" aria-live="polite"></strong>
+          <button type="button" class="progress-period-button" id="progressNewerWeeks" aria-label="Show eight later weeks">›</button>
+        </div>
+        <p class="progress-explain">Each bar shows recorded hearts for one Monday–Sunday week. Numbers above the bars show each weekly total.</p>
+        <div class="progress-chart-layout"><div class="progress-chart-axis" aria-hidden="true"><span id="progressChartPeak">0</span><span>Hearts</span><span>0</span></div><div class="progress-chart-scroll"><ol id="progressChart" class="progress-bar-chart" aria-label="Hearts per week for the selected eight-week period"></ol></div></div>
+        <details class="progress-data-details"><summary>View weekly totals as a table</summary><table><thead><tr><th scope="col">Week starting</th><th scope="col">Hearts</th></tr></thead><tbody id="progressChartTable"></tbody></table></details>
+      </section>
+    </section>
+
+    <section id="screenMissions" class="screen missions-screen" aria-labelledby="pastMissionsHeading" hidden>
+      <div class="past-missions-top"><button type="button" id="backToProfile" data-action="close-past-missions" class="secondary mission-back" aria-label="Back to Profile">‹ <span>Profile</span></button><div><p class="mission-world-card__eyebrow">Little adventures, big memories</p><h2 id="pastMissionsHeading">Past Missions</h2></div></div>
+      <p class="past-missions-intro">A little scrapbook of the missions you chose each week. Their original dates, completion marks, and reflections stay right here.</p>
+      <div id="missionHistory" class="past-missions-list" aria-live="polite"></div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item nav-item--active" data-screen="today"><span>☀</span><small>Today</small></button><button class="nav-item" data-screen="week"><span>▦</span><small>Week</small></button><button class="nav-item" data-screen="monthly"><span aria-hidden="true">🗓</span><small>Monthly</small></button><button class="nav-item" data-screen="profile"><span>◉</span><small>Profile</small></button></nav>
+  </main>
+  <div id="achievementToast" class="achievement-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <div id="saveToast" class="save-toast" role="status" aria-live="polite" aria-hidden="true">Saved!</div>
+  <dialog id="monthlyDayDialog" class="modal monthly-day-dialog" aria-labelledby="monthlyDayTitle" aria-describedby="monthlyDaySummary">
+    <section class="modal-card monthly-day-card">
+      <button id="monthlyDayClose" class="modal-close" type="button" aria-label="Close day details">×</button>
+      <p class="monthly-day-card__eyebrow">Your little moments</p>
+      <h2 id="monthlyDayTitle">Day details</h2>
+      <p id="monthlyDaySummary" class="monthly-day-card__summary"></p>
+      <ul id="monthlyDayHabits" class="monthly-day-card__habits"></ul>
+      <button type="button" id="monthlyDayDone" class="secondary">Back to calendar</button>
+    </section>
+  </dialog>
+  <dialog id="habitManagerDialog" class="modal"><section class="modal-card habit-manager-card"><button type="button" class="modal-close" data-action="close-manager" aria-label="Close">×</button><p class="eyebrow">Your little lineup</p><h2>Habits</h2><p class="subtle">Select a habit to edit it, or use Up and Down to reorder. Paused and archived habits keep their history.</p><div id="habitManagerList" class="habit-manager-list"></div><button type="button" class="primary" data-action="manager-add">+ Add habit</button></section></dialog>
+  <dialog id="habitDialog" class="modal"><form id="habitForm" class="modal-card"><button type="button" class="modal-close" data-action="close-modal" aria-label="Close">×</button><p class="eyebrow">Make it yours</p><h2 id="habitDialogTitle">Create Habit</h2><label>Habit name<input id="habitName" maxlength="50" required placeholder="Walk" /></label><label>Description <span class="subtle">(optional)</span><input id="habitDescription" maxlength="100" placeholder="A little fresh air" /></label><label>Goal<select id="habitGoalType"><option value="daily">Daily</option><option value="weekly">Times per week</option></select></label><label id="goalAmountField">Times per week<input id="habitGoalAmount" type="number" min="1" max="7" value="3" /></label><fieldset class="habit-icon-picker"><legend>Choose a little icon <span class="subtle">(optional)</span></legend><div id="habitIconOptions" class="habit-icon-options" role="group" aria-label="Habit icon options"></div><p id="habitIconStatus" class="sr-only" role="status" aria-live="polite"></p></fieldset><div class="modal-actions"><button id="habitDelete" type="button" class="danger" hidden>Archive habit</button><button id="habitPause" type="button" class="secondary" hidden>Pause habit</button><span></span><button type="button" class="secondary" data-action="close-modal">Cancel</button><button type="submit" class="primary">Save Habit</button></div><div class="habit-permanent-delete"><button id="habitPermanentlyDelete" type="button" class="danger" hidden>Permanently delete archived habit</button><small>This removes the habit from your list forever. Historical hearts and completed goals stay in your statistics.</small></div></form></dialog>
+  <script src="metrics.js?v=7"></script>
+  <script src="achievements.js?v=1"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>

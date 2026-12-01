@@ -1,0 +1,88 @@
+/* Step 11: read-only Monthly calendar, built from existing palette and components. */
+.monthly-screen { gap: var(--space-4); min-width: 0; }
+.monthly-hero {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 133px;
+  padding: var(--space-4); border: 2px solid var(--border-strong);
+  border-radius: var(--radius-large);
+  background-image: linear-gradient(90deg, var(--surface-identity) 9%, var(--surface-identity) 43%, transparent 100%), var(--scenery-art);
+  background-position: center; background-size: cover;
+  box-shadow: var(--shadow-card), var(--highlight-inset); overflow: hidden;
+}
+.monthly-hero__mark { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border: 2px solid var(--border-strong); border-radius: 19px; background: var(--accent-soft); box-shadow: var(--shadow-soft); transform: rotate(-4deg); }
+.monthly-hero__eyebrow { margin: 0 0 2px; font: 850 .73rem/1.3 var(--font-body); color: var(--text-secondary); }
+.monthly-hero h2 { margin: 0; font: 900 clamp(1.5rem, 5.2vw, 2rem)/1.14 var(--font-display); color: var(--text-primary); text-shadow: var(--title-shadow); }
+.monthly-hero h2 span { color: var(--text-metric); }
+.monthly-hero__caption { margin: 5px 0 0; color: var(--text-secondary); font-weight: 800; font-size: .79rem; }
+.monthly-panel { min-width: 0; padding: var(--space-4); border: 2px solid var(--border-strong); border-radius: var(--radius-large); background: var(--surface-primary); box-shadow: var(--shadow-card), var(--highlight-inset); }
+.monthly-toolbar { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.monthly-toolbar h3 { min-width: 0; margin: 0; font: 900 clamp(1.13rem, 4.8vw, 1.5rem)/1.2 var(--font-display); text-align: center; color: var(--text-primary); }
+.monthly-period-button { display: grid; place-items: center; min-width: var(--touch-min); min-height: var(--touch-min); padding: 0; border: 2px solid var(--border-button); border-radius: 14px; background: var(--accent-soft); color: var(--text-primary); font: 900 1.65rem/1 var(--font-display); box-shadow: 0 3px 0 var(--border-soft); }
+.monthly-period-button:hover { background: var(--button-hover); transform: translateY(-1px); }
+.monthly-period-button:active { transform: translateY(2px); box-shadow: none; }
+.monthly-calendar-instructions { margin: 3px 0 var(--space-3); color: var(--text-secondary); font-size: .8rem; line-height: 1.4; }
+.monthly-calendar { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; min-width: 0; }
+.monthly-calendar__weekday { display: grid; place-items: center; min-width: 0; min-height: 28px; color: var(--text-secondary); font: 900 .73rem/1 var(--font-body); }
+.monthly-day { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; min-width: 0; min-height: 62px; padding: 4px 0; border: 1.5px solid var(--border-soft); border-radius: 13px; background: var(--monthly-heat-0); color: var(--text-primary); box-shadow: none; font-variant-numeric: tabular-nums; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.monthly-day__number { display: block; font: 900 .94rem/1 var(--font-display); }
+.monthly-level--0 .monthly-day__hearts { color: var(--text-secondary); }
+.monthly-day__hearts { display: block; min-height: 13px; white-space: nowrap; font: 900 .72rem/1.1 var(--font-body); }
+.monthly-day:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--border-strong); box-shadow: 0 2px 0 var(--border-soft); }
+.monthly-day:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.monthly-day--outside { opacity: .64; border-style: dashed; }
+.monthly-day--today { outline: 3px solid var(--selection-border); outline-offset: -4px; }
+.monthly-day[aria-current='date'] .monthly-day__number { text-decoration: underline; text-underline-offset: 2px; }
+:root { --monthly-heat-0: var(--surface-secondary); --monthly-heat-1: #F9C4D9; --monthly-heat-2: #EE83AF; --monthly-heat-3: #AE2D6D; --monthly-heat-2-ink: #371638; --monthly-heat-3-ink: #FFFFFF; }
+:root[data-theme='mint'] { --monthly-heat-0: #EDF5DD; --monthly-heat-1: #D5EABC; --monthly-heat-2: #9ED08B; --monthly-heat-3: #366D43; --monthly-heat-2-ink: #243B2B; --monthly-heat-3-ink: #FFFFFF; }
+:root[data-theme='sky'] { --monthly-heat-0: #40385F; --monthly-heat-1: #6D5994; --monthly-heat-2: #A98AD5; --monthly-heat-3: #E3B8FF; --monthly-heat-2-ink: #24143D; --monthly-heat-3-ink: #24143D; }
+.monthly-level--0 { background: var(--monthly-heat-0); }
+.monthly-level--1 { background: var(--monthly-heat-1); }
+.monthly-level--2 { background: var(--monthly-heat-2); color: var(--monthly-heat-2-ink); }
+.monthly-level--3 { background: var(--monthly-heat-3); color: var(--monthly-heat-3-ink); }
+.monthly-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: var(--space-3); color: var(--text-secondary); font-weight: 850; font-size: .73rem; }
+.monthly-legend__level { min-width: 25px; min-height: 25px; display: grid; place-items: center; padding: 2px 3px; border: 1px solid var(--border-soft); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.monthly-section-heading { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font: 900 clamp(1.06rem,4.5vw,1.35rem)/1.3 var(--font-display); color: var(--text-primary); }
+.monthly-section-heading > span { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--accent-soft); color: var(--text-metric); font-size: 1.4rem; }
+.monthly-summary__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.monthly-summary__stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 7px 3px; text-align: center; }
+.monthly-summary__stat + .monthly-summary__stat { border-left: 1px solid var(--border-soft); }
+.monthly-summary__stat > span { color: var(--heart-ink); font: 900 1.35rem/1 var(--font-body); }
+.monthly-summary__stat strong { color: var(--text-metric); font: 900 clamp(1.4rem,5vw,1.85rem)/1.1 var(--font-display); }
+.monthly-summary__stat small { color: var(--text-secondary); font-size: .75rem; font-weight: 850; line-height: 1.25; }
+.monthly-summary__method { margin: var(--space-3) 0 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.45; }
+.monthly-day-dialog { max-width: min(94vw,440px); }
+.monthly-day-card { display: grid; gap: var(--space-3); padding: var(--space-7) var(--space-4) var(--space-4); color: var(--text-primary); }
+.monthly-day-card__eyebrow { margin: 0; color: var(--text-secondary); font: 900 .75rem var(--font-body); }
+.monthly-day-card h2 { max-width: calc(100% - 25px); margin: 0; font: 900 1.4rem/1.25 var(--font-display); }
+.monthly-day-card__summary { margin: 0; font-weight: 850; color: var(--text-metric); }
+.monthly-day-card__habits { display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; padding: 0; margin: 0; list-style: none; }
+.monthly-day-card__habit { display: flex; align-items: center; gap: var(--space-2); min-height: 52px; padding: 5px 8px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-secondary); font-weight: 800; overflow-wrap: anywhere; }
+.monthly-day-card__habit > span:nth-child(2) { min-width: 0; flex: 1; }
+.monthly-day-card__habit .habit-icon-tile { width: 36px; height: 36px; flex: none; border-radius: 9px; }
+.monthly-day-card__habit .habit-illustration { width: 32px; height: 32px; }
+.monthly-day-card__habit strong { color: var(--heart-ink); flex: none; white-space: nowrap; }
+.monthly-day-card__habit small { color: var(--text-secondary); font-size: .66rem; }
+.monthly-day-card__empty { color: var(--text-secondary); background: var(--surface-secondary); border-radius: 14px; padding: var(--space-4); }
+@media (max-width: 430px) {
+  .monthly-panel { padding: var(--space-3); }
+  .monthly-calendar { gap: 3px; }
+  .monthly-calendar__weekday { font-size: .64rem; }
+  .monthly-day { min-height: 57px; gap: 3px; border-radius: 10px; }
+  .monthly-day__number { font-size: .82rem; }
+  .monthly-day__hearts { font-size: .67rem; }
+  .monthly-hero { min-height: 113px; padding: var(--space-3); }
+  .monthly-hero__mark { width: 55px; height: 55px; }
+  .monthly-hero__mark svg { width: 49px; height: 49px; }
+  .monthly-hero h2 { font-size: 1.37rem; }
+}
+@media (max-width: 345px) {
+  .monthly-day { min-height: 53px; border-radius: 8px; }
+  .monthly-day__hearts { font-size: .62rem; }
+  .monthly-calendar { gap: 2px; }
+  .monthly-hero__mark { width: 46px; height: 46px; }
+  .monthly-hero__mark svg { width: 42px; height: 42px; }
+  .monthly-summary__stat small { font-size: .68rem; }
+  .monthly-legend { font-size: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monthly-day, .monthly-period-button { transition: none !important; transform: none !important; }
+}

@@ -1,0 +1,92 @@
+/* Step 02: Screen layout only. Reusable components are in components.css,
+   colors/scale are in design-tokens.css. Avoid global element overrides here. */
+body { min-height: 100dvh; }
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) calc(100px + env(safe-area-inset-bottom));
+  background-image: var(--scenery-overlay), var(--scenery-art), var(--app-background);
+  background-size: 100% 320px, 100% auto, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: center top, center top, center top;
+  background-color: var(--scenery-fallback);
+  box-shadow: 0 0 35px rgba(92, 32, 72, .15);
+}
+.app-shell::before { content: var(--scenery-decoration); position: absolute; top: 9px; right: 12px; z-index: -1; color: var(--decoration-color); font-size: 1.2rem; letter-spacing: .3rem; pointer-events: none; }
+.app-header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0 var(--space-6); }
+.app-header > div:first-child { min-width: 0; }
+.app-header h1 { overflow-wrap: anywhere; text-shadow: var(--title-shadow); }
+.header-hearts { flex: none; padding: var(--space-2) var(--space-3); border: 2px solid var(--border-strong); border-radius: var(--radius-pill); color: var(--text-primary); background: var(--accent-soft); box-shadow: var(--highlight-inset), 0 3px 0 rgba(139,69,110,.16); font-weight: 900; white-space: nowrap; }
+.screen { display: grid; gap: var(--space-4); }
+.screen[hidden] { display: none !important; }
+.today-list { display: grid; gap: var(--space-3); }
+#screenToday .section-heading { margin: 0; }
+.empty-inline { margin: var(--space-2) 0 0; }
+
+/* Week wrappers may appear before the Step 12 visual layer loads.
+   Always constrain the grid to the viewport; only its inner scroller grows. */
+.week-grid-panel { min-width: 0; overflow: hidden; }
+.week-grid-panel .week-grid-wrap { max-width: 100%; }
+/* Week stays horizontally scrollable on small screens. */
+.week-toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-1) 0; }
+.week-toolbar > div { text-align: center; }
+.week-toolbar h2 { font-size: var(--font-size-heading); }
+.week-summary { padding: var(--space-3) var(--space-4); font-size: .9rem; }
+.week-summary strong { font: 900 1.5rem var(--font-display); color: var(--text-metric); }
+.week-summary span { color: var(--text-secondary); font-size: .79rem; }
+.week-grid-wrap { overflow-x: auto; scrollbar-color: var(--border-strong) var(--surface-primary); }
+.week-grid { display: grid; grid-template-columns: minmax(122px, 1.4fr) repeat(7, minmax(44px, 1fr)); min-width: 480px; }
+.week-grid > div, .week-grid > button { min-height: 55px; border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+.week-grid > :nth-child(8n) { border-right: 0; }
+.week-grid__corner, .week-grid__day, .week-grid__habit { padding: var(--space-2); background: var(--surface-primary); }
+.week-grid__corner { font-size: .7rem; font-weight: 900; color: var(--text-secondary); letter-spacing: .08em; }
+.week-grid__day { display: grid; place-items: center; gap: 2px; font-size: .84rem; }
+.week-grid__day small { font-size: .73rem; color: var(--text-secondary); }
+.week-grid__habit { display: flex; flex-direction: column; justify-content: center; gap: 3px; font-size: .79rem; overflow-wrap: anywhere; }
+.week-grid__habit small { color: var(--text-secondary); font-size: .72rem; }
+.week-cell { display: grid; place-items: center; min-width: 44px; min-height: 55px; padding: 0; border: 0; border-radius: 0; color: var(--text-secondary); background: var(--surface-raised); box-shadow: none; font-size: 1.25rem; }
+.week-cell:hover:not(:disabled) { background: var(--accent-soft); }
+.week-cell--done { background: var(--week-done-bg); }
+.week-cell[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--week-done-border); }
+/* Weekly mission editor is styled by mission.css. */
+
+/* Existing profile settings, manager and history hierarchy. */
+.manage-card { padding: var(--space-4); }
+.manage-card > .section-heading { margin-bottom: var(--space-3); }
+/* The Profile's illustrated manage-row styles live in phase3-profile.css;
+   this base stylesheet covers the existing scrollable manager dialog only. */
+.habit-manager-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--border-soft); }
+.habit-manager-copy { min-width: 0; flex: 1 1 110px; overflow-wrap: anywhere; }
+.habit-manager-copy strong, .habit-manager-copy small { display: block; }
+.habit-manager-copy small { margin-top: var(--space-1); color: var(--text-secondary); font-size: .74rem; }
+.habit-manager-row--paused { background: var(--surface-secondary); border-radius: var(--radius-sm); padding-inline: var(--space-2); }
+.habit-manager-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: flex-end; }
+.habit-manager-actions button { min-width: var(--touch-min); min-height: var(--touch-min); padding: var(--space-2); border-radius: var(--radius-sm); font-size: .76rem; }
+
+/* Sticky navigation supports four equally sized primary destinations. */
+.bottom-nav { position: fixed; z-index: 5; bottom: 0; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 620px); padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); border: 2px solid var(--border-strong); border-bottom: 0; border-radius: var(--radius-large) var(--radius-large) 0 0; background: var(--surface-nav); box-shadow: 0 -6px 22px rgba(92, 32, 72, .14); backdrop-filter: blur(16px); }
+
+/* Habit manager is a scrollable dialog, not a new page. */
+.habit-manager-card { padding-top: var(--space-7); }
+.habit-manager-card > h2, .habit-manager-card > p { padding-right: 48px; }
+.habit-manager-list { display: grid; gap: var(--space-1); max-height: 50vh; overflow-y: auto; }
+.modal-card label { display: block; }
+.modal-card label > input, .modal-card label > select { display: block; }
+
+@media (min-width: 621px) {
+  .app-shell { padding-inline: var(--space-6); }
+}
+@media (max-width: 430px) {
+  .app-shell { padding: var(--space-3) var(--space-3) calc(98px + env(safe-area-inset-bottom)); }
+  .app-header { padding-bottom: var(--space-5); }
+  .app-header h1 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); }
+  .header-hearts { padding: var(--space-2); font-size: .87rem; }
+  .habit-card { padding: var(--space-3); gap: var(--space-2); }
+  .habit-card__name { font-size: 1.08rem; }
+  .complete-button { min-width: 88px; }
+  .habit-manager-row { flex-wrap: wrap; }
+  .habit-manager-actions { margin-left: auto; }
+}
