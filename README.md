@@ -1,4 +1,4 @@
-# Weekly Habit Tracker — Sakura release
+# Weekly Habit Tracker — V2
 
 A lightweight, mobile-first, offline-capable progressive web app (PWA), built with **vanilla HTML, CSS, and JavaScript**. It stores habit data locally in the browser, without accounts, a backend, subscriptions, analytics SDKs, or network-loaded fonts.
 
